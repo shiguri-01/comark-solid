@@ -16,6 +16,7 @@ export default defineConfig({
       entry: {
         index: "src/index.ts",
         "plugins/binding": "src/plugins/binding.ts",
+        "plugins/math": "src/plugins/math.ts",
         "plugins/mermaid": "src/plugins/mermaid.ts",
       },
       outDir: "dist/browser",
@@ -35,6 +36,7 @@ export default defineConfig({
       entry: {
         index: "src/index.ts",
         "plugins/binding": "src/plugins/binding.ts",
+        "plugins/math": "src/plugins/math.ts",
         "plugins/mermaid": "src/plugins/mermaid.ts",
       },
       outDir: "dist/server",
