@@ -3,7 +3,7 @@
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
     "target": "esnext",
-    "lib": ["es2023"],
+    "lib": ["es2023", "dom"],
     "moduleDetection": "force",
     "module": "preserve",
     "moduleResolution": "bundler",
