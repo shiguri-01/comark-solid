@@ -2,14 +2,29 @@ import { isServer, renderToStream, renderToString } from "@solidjs/web";
 import { parseMarkdown } from "comark";
 import { Markdown, MarkdownDocument } from "comark-solid";
 import binding from "comark/plugins/binding";
+import math from "comark/plugins/math";
 import { Loading } from "solid-js";
 import { expect, it } from "vite-plus/test";
 
 import { Binding, If } from "../../src/plugins/binding";
+import { Math } from "../../src/plugins/math";
 
 function withoutHydrationKeys(html: string) {
   return html.replace(/ _hk=[a-z0-9]+/gi, "");
 }
+
+it("renders inline and block math HTML and the error placeholder on the server", async () => {
+  const document = await parseMarkdown("$x^2$ and $\\frac{$\n\n$$E = mc^2$$", {
+    plugins: [math()],
+  });
+  const html = withoutHydrationKeys(
+    renderToString(() => <MarkdownDocument value={document} components={{ Math }} />),
+  );
+
+  expect(html).toContain('<span class="math inline"><span class="katex">');
+  expect(html).toContain('<div class="math block"><span class="katex-display">');
+  expect(html).toContain('<span class="math inline">...</span>');
+});
 
 it("renders a parsed document through the package's Solid export", async () => {
   expect(isServer).toBe(true);
