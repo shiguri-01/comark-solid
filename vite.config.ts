@@ -13,7 +13,7 @@ export default defineConfig({
     {
       name: "browser",
       platform: "neutral",
-      entry: ["src/index.ts"],
+      entry: { index: "src/index.ts", "plugins/binding": "src/plugins/binding.ts" },
       outDir: "dist/browser",
       dts: { generator: "tsgo" },
       plugins: [
@@ -28,7 +28,7 @@ export default defineConfig({
     {
       name: "server",
       platform: "neutral",
-      entry: ["src/index.ts"],
+      entry: { index: "src/index.ts", "plugins/binding": "src/plugins/binding.ts" },
       outDir: "dist/server",
       dts: false,
       plugins: [

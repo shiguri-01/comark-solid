@@ -1,11 +1,14 @@
 import { isServer, renderToStream, renderToString } from "@solidjs/web";
 import { parseMarkdown } from "comark";
 import { Markdown, MarkdownDocument } from "comark-solid";
+import binding from "comark/plugins/binding";
 import { Loading } from "solid-js";
 import { expect, it } from "vite-plus/test";
 
+import { Binding, If } from "../../src/plugins/binding";
+
 function withoutHydrationKeys(html: string) {
-  return html.replace(/ _hk=\d+/g, "");
+  return html.replace(/ _hk=[a-z0-9]+/gi, "");
 }
 
 it("renders a parsed document through the package's Solid export", async () => {
@@ -32,4 +35,47 @@ it("parses Markdown and renders the resolved HTML on the server", async () => {
   expect(withoutHydrationKeys(html)).toMatchInlineSnapshot(
     `"<div class="comark-content"><h1 id="streamed-title">Streamed title</h1></div>"`,
   );
+});
+
+it("escapes bindings and renders only the selected conditional branch on the server", async () => {
+  const document = await parseMarkdown(
+    [
+      "Hello {{ data.name || guest }}!",
+      '::if{:value="data.age" :gte="18" as="section"}\nAdult\n#else\nMinor\n::',
+      '::if{:value="data.age" :lt="10" as="aside"}\nHidden\n::',
+    ].join("\n\n"),
+    { plugins: [binding()] },
+  );
+  const html = renderToString(() => (
+    <MarkdownDocument
+      value={document}
+      components={{ Binding, If }}
+      data={{ name: "<Ada>", age: 17 }}
+    />
+  ));
+
+  expect(withoutHydrationKeys(html)).toBe(
+    '<div class="comark-content"><p>Hello &lt;Ada>!</p><section>Minor</section></div>',
+  );
+});
+
+it("rejects a wrapper outside Comark's allowed tags", async () => {
+  const document = await parseMarkdown('::if{:value="true" as="button"}\nShown\n::');
+
+  expect(() =>
+    renderToString(() => <MarkdownDocument value={document} components={{ If }} />),
+  ).toThrow("Unsupported If wrapper tag: button");
+});
+
+it("skips inactive conditional content and its wrapper on the server", async () => {
+  const document = await parseMarkdown('::if{:value="false" as="button"}\n:probe\n::');
+  const Probe = () => {
+    throw new Error("Inactive component rendered");
+  };
+
+  const html = renderToString(() => (
+    <MarkdownDocument value={document} components={{ If, Probe }} />
+  ));
+
+  expect(withoutHydrationKeys(html)).toBe('<div class="comark-content"></div>');
 });

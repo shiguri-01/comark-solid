@@ -35,6 +35,14 @@
       "node": "./dist/server/index.js",
       "default": "./dist/browser/index.js"
     },
+    "./plugins/binding": {
+      "types": "./dist/browser/plugins/binding.d.ts",
+      "browser": "./dist/browser/plugins/binding.js",
+      "worker": "./dist/server/plugins/binding.js",
+      "deno": "./dist/server/plugins/binding.js",
+      "node": "./dist/server/plugins/binding.js",
+      "default": "./dist/browser/plugins/binding.js"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
