@@ -13,7 +13,11 @@ export default defineConfig({
     {
       name: "browser",
       platform: "neutral",
-      entry: { index: "src/index.ts", "plugins/binding": "src/plugins/binding.ts" },
+      entry: {
+        index: "src/index.ts",
+        "plugins/binding": "src/plugins/binding.ts",
+        "plugins/mermaid": "src/plugins/mermaid.ts",
+      },
       outDir: "dist/browser",
       dts: { generator: "tsgo" },
       plugins: [
@@ -28,7 +32,11 @@ export default defineConfig({
     {
       name: "server",
       platform: "neutral",
-      entry: { index: "src/index.ts", "plugins/binding": "src/plugins/binding.ts" },
+      entry: {
+        index: "src/index.ts",
+        "plugins/binding": "src/plugins/binding.ts",
+        "plugins/mermaid": "src/plugins/mermaid.ts",
+      },
       outDir: "dist/server",
       dts: false,
       plugins: [
