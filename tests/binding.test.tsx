@@ -1,10 +1,11 @@
 import { render, screen } from "@solidjs/testing-library";
 import { parseMarkdown } from "comark";
 import { Markdown, MarkdownDocument } from "comark-solid";
+import binding from "comark/plugins/binding";
 import { createSignal, flush, Loading } from "solid-js";
 import { expect, it } from "vite-plus/test";
 
-import binding, { Binding, If } from "../src/plugins/binding";
+import { Binding, If } from "../src/plugins/binding";
 
 const options = { plugins: [binding()] };
 const components = { Binding, If };

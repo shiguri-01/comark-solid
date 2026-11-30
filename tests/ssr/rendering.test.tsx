@@ -1,10 +1,11 @@
 import { isServer, renderToStream, renderToString } from "@solidjs/web";
 import { parseMarkdown } from "comark";
 import { Markdown, MarkdownDocument } from "comark-solid";
+import binding from "comark/plugins/binding";
 import { Loading } from "solid-js";
 import { expect, it } from "vite-plus/test";
 
-import binding, { Binding, If } from "../../src/plugins/binding";
+import { Binding, If } from "../../src/plugins/binding";
 
 function withoutHydrationKeys(html: string) {
   return html.replace(/ _hk=[a-z0-9]+/gi, "");
