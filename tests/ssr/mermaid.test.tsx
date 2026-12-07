@@ -1,8 +1,8 @@
+import mermaid from "@comark/plugin-beautiful-mermaid";
 import { renderToString } from "@solidjs/web";
 import { THEMES } from "beautiful-mermaid";
 import { parseMarkdown } from "comark";
 import { MarkdownDocument } from "comark-solid";
-import mermaid from "comark/plugins/mermaid";
 import { expect, it } from "vite-plus/test";
 
 import { Mermaid } from "../../src/plugins/mermaid";

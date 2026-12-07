@@ -1,8 +1,8 @@
+import math from "@comark/plugin-katex";
 import { isServer, renderToStream, renderToString } from "@solidjs/web";
 import { parseMarkdown } from "comark";
 import { Markdown, MarkdownDocument } from "comark-solid";
 import binding from "comark/plugins/binding";
-import math from "comark/plugins/math";
 import { Loading } from "solid-js";
 import { expect, it } from "vite-plus/test";
 

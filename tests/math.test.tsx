@@ -1,7 +1,7 @@
+import math from "@comark/plugin-katex";
 import { render } from "@solidjs/testing-library";
 import { parseMarkdown } from "comark";
 import { MarkdownDocument } from "comark-solid";
-import math from "comark/plugins/math";
 import { createSignal, flush } from "solid-js";
 import { expect, it } from "vite-plus/test";
 

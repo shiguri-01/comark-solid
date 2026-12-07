@@ -1,8 +1,8 @@
+import mermaid from "@comark/plugin-beautiful-mermaid";
 import { render, waitFor } from "@solidjs/testing-library";
 import { THEMES } from "beautiful-mermaid";
 import { parseMarkdown } from "comark";
 import { MarkdownDocument } from "comark-solid";
-import mermaid from "comark/plugins/mermaid";
 import { createSignal, flush } from "solid-js";
 import { expect, it } from "vite-plus/test";
 
