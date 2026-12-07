@@ -1,5 +1,5 @@
+import type { ThemeNames } from "@comark/plugin-beautiful-mermaid";
 import { renderMermaidSVG, THEMES, type DiagramColors } from "beautiful-mermaid";
-import type { ThemeNames } from "comark/plugins/mermaid";
 import { createMemo, createSignal, onCleanup, onSettled, type Component } from "solid-js";
 
 export interface MermaidProps {
