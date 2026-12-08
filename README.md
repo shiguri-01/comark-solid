@@ -146,6 +146,86 @@ export default function Card(props: CardProps) {
 }
 ```
 
+## Plugins
+
+### Binding
+
+Renders `{{ ... }}` interpolations and `::if` conditional blocks with Comark's built-in binding plugin.
+
+```tsx
+import { Markdown } from "comark-solid";
+import { Binding, If } from "comark-solid/plugins/binding";
+import binding from "comark/plugins/binding";
+
+const markdown = `
+Hello {{ data.name || guest }}!
+
+::if{:value="data.admin"}
+Admin panel
+#else
+Standard view
+::
+`;
+
+export default function App() {
+  return (
+    <Markdown
+      value={markdown}
+      options={{ plugins: [binding()] }}
+      components={{ Binding, If }}
+      data={{ name: "Ada", admin: true }}
+    />
+  );
+}
+```
+
+### Math
+
+Renders inline (`$...$`) and block (`$$...$$`) LaTeX math with KaTeX.
+
+```bash
+npm install @comark/plugin-katex katex
+```
+
+```tsx
+import math from "@comark/plugin-katex";
+import { Markdown } from "comark-solid";
+import { Math } from "comark-solid/plugins/math";
+
+import "katex/dist/katex.min.css";
+
+const markdown = "Inline $x^2$ and block $$E = mc^2$$";
+
+export default function App() {
+  return <Markdown value={markdown} options={{ plugins: [math()] }} components={{ Math }} />;
+}
+```
+
+### Mermaid
+
+Renders `mermaid` code fences as SVG diagrams with beautiful-mermaid.
+
+```bash
+npm install @comark/plugin-beautiful-mermaid beautiful-mermaid
+```
+
+```tsx
+import mermaid from "@comark/plugin-beautiful-mermaid";
+import { Markdown } from "comark-solid";
+import { Mermaid } from "comark-solid/plugins/mermaid";
+
+const markdown = `
+\`\`\`mermaid
+graph TD
+  A --> B
+\`\`\`
+`;
+
+export default function App() {
+  return <Markdown value={markdown} options={{ plugins: [mermaid()] }} components={{ Mermaid }} />;
+}
+```
+
 ## Development
 
 Install the dependencies and the Chromium headless shell before running tests:
