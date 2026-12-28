@@ -136,13 +136,13 @@ importers:
         version: 0.10.1
       '@solidjs/testing-library':
         specifier: 1.0.0-rc.2
-        version: 1.0.0-rc.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
+        version: 1.0.0-rc.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@solidjs/vite-plugin':
         specifier: 3.0.1
-        version: 3.0.1(@babel/core@7.29.7)(@solidjs/babel-plugin@2.0.2(@babel/core@7.29.7))(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(solid-js@2.0.5)
+        version: 3.0.1(@babel/core@7.29.7)(@solidjs/babel-plugin@2.0.2(@babel/core@7.29.7))(@solidjs/web@2.0.6(solid-js@2.0.6))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(solid-js@2.0.6)
       '@solidjs/web':
-        specifier: 2.0.5
-        version: 2.0.5(solid-js@2.0.5)
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
       '@testing-library/jest-dom':
         specifier: ^7.0.1
         version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2)
@@ -171,14 +171,14 @@ importers:
         specifier: ^1.65.1
         version: 1.66.1
       solid-js:
-        specifier: 2.0.5
-        version: 2.0.5
+        specifier: 2.0.6
+        version: 2.0.6
       typescript:
         specifier: ^7.0.2
         version: 7.1.2
       unplugin-solid:
         specifier: ^3.0.0
-        version: 3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(solid-js@2.0.5)
+        version: 3.0.0(@solidjs/web@2.0.6(solid-js@2.0.6))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(solid-js@2.0.6)
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0)'
@@ -659,8 +659,8 @@ packages:
   '@solidjs/compiler@2.0.1':
     resolution: {integrity: sha512-MqYP2+kHLKwgBqWu61KBbQnhlQYsIJFX1Y60EmaM5WrVEyGhG1XiIedUnn4Is9UVu7htXx9ta6XROq9gwKbeEA==}
 
-  '@solidjs/signals@2.0.5':
-    resolution: {integrity: sha512-oiqlo1pQYs6YjXqmdHv7Iw8K8LPUeez0JHrLCViZg7JfPGyF+0yTjPLoI9tsW6GIla6dPwFuVX+1ChSWpuGugQ==}
+  '@solidjs/signals@2.0.6':
+    resolution: {integrity: sha512-AY8ZIcCPLAuS0MBX0QhDUtZmrah6rvfqIoUYoepDhugQG2IcCJ/qLpmwl+6uilF9K6Rn4ZT1OMqtq1ucgqJ2Dg==}
     engines: {node: '>=22.12.0'}
 
   '@solidjs/testing-library@1.0.0-rc.2':
@@ -691,11 +691,11 @@ packages:
       '@testing-library/jest-dom':
         optional: true
 
-  '@solidjs/web@2.0.5':
-    resolution: {integrity: sha512-Ko6SGud0TeytNFpho1jw4O86cUjZkSUdOqY8OR150LSzqTu8e5CsA1fWZdcSwrH9hmqM3Ky9wRr/E+yG+LiDrg==}
+  '@solidjs/web@2.0.6':
+    resolution: {integrity: sha512-UqhMQIU38ErYq4hGEVnGNzXCkr0I3uOJ4lSEtg2nnd4U9Zi7KkBoxrSZi38AZ1SlZSEKzrbCNcNqAF9BkeDPYQ==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
-      solid-js: ^2.0.5
+      solid-js: ^2.0.6
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -1697,8 +1697,8 @@ packages:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
 
-  solid-js@2.0.5:
-    resolution: {integrity: sha512-NCckQA6aM+SJQqRJr8Cnb6l7xqKrwW1srq6Ebz09LH7cOFlj8lUxY9UmrnMjjzlPW2Ylq+hyyp+0f2hHyfN8lA==}
+  solid-js@2.0.6:
+    resolution: {integrity: sha512-DhF2/EuNONgW5WLzfqnNC6mdCD5ubSjBZjnj1SW5/8U+B+pPRL6jg6pv82uJHRjtyOT05otgF1vzai9SHk6Lxg==}
     engines: {node: '>=22.12.0'}
 
   source-map-js@1.3.0:
@@ -2273,22 +2273,22 @@ snapshots:
       '@solidjs/compiler-wasm32-wasi': 2.0.1
       '@solidjs/compiler-win32-x64-msvc': 2.0.1
 
-  '@solidjs/signals@2.0.5': {}
+  '@solidjs/signals@2.0.6': {}
 
-  '@solidjs/testing-library@1.0.0-rc.2(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)':
+  '@solidjs/testing-library@1.0.0-rc.2(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
     dependencies:
-      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      '@solidjs/web': 2.0.6(solid-js@2.0.6)
       '@testing-library/dom': 10.4.2
-      solid-js: 2.0.5
+      solid-js: 2.0.6
 
-  '@solidjs/vite-plugin@3.0.1(@babel/core@7.29.7)(@solidjs/babel-plugin@2.0.2(@babel/core@7.29.7))(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(solid-js@2.0.5)':
+  '@solidjs/vite-plugin@3.0.1(@babel/core@7.29.7)(@solidjs/babel-plugin@2.0.2(@babel/core@7.29.7))(@solidjs/web@2.0.6(solid-js@2.0.6))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(solid-js@2.0.6)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@solidjs/compiler': 2.0.1
-      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      '@solidjs/web': 2.0.6(solid-js@2.0.6)
       magic-string: 0.30.21
       merge-anything: 5.1.7
-      solid-js: 2.0.5
+      solid-js: 2.0.6
       vite: '@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0)'
       vitefu: 1.1.3(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))
     optionalDependencies:
@@ -2296,12 +2296,12 @@ snapshots:
       '@solidjs/babel-plugin': 2.0.2(@babel/core@7.29.7)
       '@testing-library/jest-dom': 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2)
 
-  '@solidjs/web@2.0.5(solid-js@2.0.5)':
+  '@solidjs/web@2.0.6(solid-js@2.0.6)':
     dependencies:
       csstype: 3.2.3
       seroval: 1.8.2
       seroval-plugins: 1.8.0(seroval@1.8.2)
-      solid-js: 2.0.5
+      solid-js: 2.0.6
 
   '@testing-library/dom@10.4.2':
     dependencies:
@@ -2958,9 +2958,9 @@ snapshots:
       mrmime: 2.0.1
       totalist: 3.0.1
 
-  solid-js@2.0.5:
+  solid-js@2.0.6:
     dependencies:
-      '@solidjs/signals': 2.0.5
+      '@solidjs/signals': 2.0.6
       seroval: 1.8.2
       seroval-plugins: 1.8.0(seroval@1.8.2)
 
@@ -3047,15 +3047,15 @@ snapshots:
   undici-types@8.9.0:
     optional: true
 
-  unplugin-solid@3.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(solid-js@2.0.5):
+  unplugin-solid@3.0.0(@solidjs/web@2.0.6(solid-js@2.0.6))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))(solid-js@2.0.6):
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@babel/core': 7.29.7
       '@solidjs/babel-plugin': 2.0.2(@babel/core@7.29.7)
       '@solidjs/compiler': 2.0.1
-      '@solidjs/web': 2.0.5(solid-js@2.0.5)
+      '@solidjs/web': 2.0.6(solid-js@2.0.6)
       merge-anything: 6.0.9
-      solid-js: 2.0.5
+      solid-js: 2.0.6
       unplugin: 3.7.0(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))
       vitefu: 1.1.3(@voidzero-dev/vite-plus-core@8.4.4000(@types/node@26.5.0)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.0))
     optionalDependencies:
